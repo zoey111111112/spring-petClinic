@@ -88,6 +88,19 @@
       <scope>runtime</scope>
     </dependency>
 
+    <dependency>
+      <groupId>com.baomidou</groupId>
+      <artifactId>mybatis-plus-boot-starter</artifactId>
+      <version>3.5.1</version>
+    </dependency>
+
+    <dependency>
+      <groupId>org.projectlombok</groupId>
+      <artifactId>lombok</artifactId>
+      <version>1.18.30</version> <!-- Use the latest version -->
+      <scope>provided</scope>
+    </dependency>
+
     <!-- Caching -->
     <dependency>
       <groupId>javax.cache</groupId>
@@ -307,6 +320,19 @@
     </repository>
   </repositories>
   <pluginRepositories>
+<!--    配置插件国内下载仓库-->
+    <pluginRepository>
+      <id>aliyun-plugin</id>
+      <name>Aliyun Plugin Repository</name>
+      <url>https://maven.aliyun.com/repository/public</url>
+      <releases>
+        <enabled>true</enabled>
+      </releases>
+      <snapshots>
+        <enabled>false</enabled> <!-- 阿里云默认关闭 snapshots -->
+      </snapshots>
+    </pluginRepository>
+
     <pluginRepository>
       <snapshots>
         <enabled>true</enabled>
@@ -333,6 +359,7 @@
           <plugin>
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-dependency-plugin</artifactId>
+            <version>3.1.2</version>
             <executions>
               <execution>
                 <id>unpack</id>
