@@ -4,7 +4,7 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="org.springframework.samples.petclinic.mapper.VisitsMapper">
 
-    <resultMap id="BaseResultMap" type="org.springframework.samples.petclinic.domain.Visits">
+    <resultMap id="BaseResultMap" type="org.springframework.samples.petclinic.domain.Visit">
             <id property="id" column="id" />
             <result property="petId" column="pet_id" />
             <result property="visitDate" column="visit_date" />
@@ -14,4 +14,8 @@
     <sql id="Base_Column_List">
         id,pet_id,visit_date,description
     </sql>
+
+	<select id="findVisitsByPetId" resultType="org.springframework.samples.petclinic.domain.Visit">
+		SELECT * FROM visits WHERE pet_id = #{petId} ORDER BY visit_date DESC
+	</select>
 </mapper>

@@ -32,29 +32,29 @@ import java.util.Locale;
  * @author Juergen Hoeller
  * @author Michael Isvy
  */
-@Component
-public class PetTypeFormatter implements Formatter<PetType> {
-
-	private final PetTypeRepository types;
-
-	public PetTypeFormatter(PetTypeRepository types) {
-		this.types = types;
-	}
-
-	@Override
-	public String print(PetType petType, Locale locale) {
-		return petType.getName();
-	}
-
-	@Override
-	public PetType parse(String text, Locale locale) throws ParseException {
-		Collection<PetType> findPetTypes = this.types.findPetTypes();
-		for (PetType type : findPetTypes) {
-			if (type.getName().equals(text)) {
-				return type;
-			}
-		}
-		throw new ParseException("type not found: " + text, 0);
-	}
-
-}
+//@Component
+//public class PetTypeFormatter implements Formatter<PetType> {
+//
+//	private final PetTypeRepository types;
+//
+//	public PetTypeFormatter(PetTypeRepository types) {
+//		this.types = types;
+//	}
+//
+//	@Override
+//	public String print(PetType petType, Locale locale) {
+//		return petType.getName();
+//	}
+//
+//	@Override
+//	public PetType parse(String text, Locale locale) throws ParseException {
+//		Collection<PetType> findPetTypes = this.types.findPetTypes();
+//		for (PetType type : findPetTypes) {
+//			if (type.getName().equals(text)) {
+//				return type;
+//			}
+//		}
+//		throw new ParseException("type not found: " + text, 0);
+//	}
+//
+//}

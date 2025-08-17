@@ -1,0 +1,161 @@
+package org.springframework.samples.petclinic.controller;
+
+import cn.hutool.core.date.DateUtil;
+import cn.hutool.core.util.ObjectUtil;
+import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.samples.petclinic.domain.Owner;
+import org.springframework.samples.petclinic.domain.Pet;
+import org.springframework.samples.petclinic.domain.PetType;
+import org.springframework.samples.petclinic.service.OwnersService;
+import org.springframework.samples.petclinic.service.PetsService;
+import org.springframework.samples.petclinic.service.TypesService;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.ModelMap;
+import org.springframework.util.StringUtils;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import java.time.LocalDate;
+import java.util.Collection;
+import java.util.Date;
+import java.util.List;
+
+@Controller
+@RequestMapping("/owners/{ownerId}")
+public class PetController {
+	private static final String VIEWS_PETS_CREATE_OR_UPDATE_FORM = "pets/createOrUpdatePetForm";
+
+	@Autowired
+	private OwnersService ownersService;
+
+	@Autowired
+	private TypesService typesService;
+
+	@Autowired
+	private PetsService petsService;
+
+
+
+
+	@ModelAttribute("types")
+	public List<PetType> populatePetTypes() {
+		return typesService.list();
+	}
+
+	@ModelAttribute("owner")
+	public Owner findOwner(@PathVariable("ownerId") int ownerId) {
+		Owner owner = this.ownersService.getById(ownerId);
+		if(ObjectUtil.isNull(owner)){
+			throw new IllegalArgumentException("Owner not found with id: " + ownerId + ". Please ensure the ID is correct ");
+		}
+		return owner;
+	}
+
+	@ModelAttribute("pet")
+	public Pet findPet(@PathVariable("ownerId") int ownerId,
+					   @PathVariable(name = "petId", required = false) Integer petId) {
+
+		if (petId == null) {
+			return new Pet();
+		}
+
+		Owner owner = this.ownersService.getById(ownerId);
+		if(ObjectUtil.isNull(owner)){
+			throw new IllegalArgumentException("Owner not found with id: " + ownerId + ". Please ensure the ID is correct ");
+		}
+		return owner.getPet(petId);
+	}
+
+//	@InitBinder("owner")
+//	public void initOwnerBinder(WebDataBinder dataBinder) {
+//		dataBinder.setDisallowedFields("id");
+//	}
+
+//	@InitBinder("pet")
+//	public void initPetBinder(WebDataBinder dataBinder) {
+//		dataBinder.setValidator(new PetValidator());
+//	}
+
+	@GetMapping("/pets/new")
+	public String initCreationForm(Owner owner, ModelMap model) {
+//		Pet pet = new Pet();
+//		owner.addPet(pet);
+		return VIEWS_PETS_CREATE_OR_UPDATE_FORM;
+	}
+
+	@PostMapping("/pets/new")
+	public String processCreationForm(Owner owner, @Valid Pet pet, BindingResult result,
+									  RedirectAttributes redirectAttributes) {
+
+		if (StringUtils.hasText(pet.getName()) && pet.isNew() && owner.getPet(pet.getName(), true) != null)
+			result.rejectValue("name", "duplicate", "already exists");
+
+		Date currentDate = DateUtil.date();
+		if (pet.getBirthDate() != null && pet.getBirthDate().after(currentDate)) {
+			result.rejectValue("birthDate", "typeMismatch.birthDate");
+		}
+
+		if (result.hasErrors()) {
+			return VIEWS_PETS_CREATE_OR_UPDATE_FORM;
+		}
+		pet.setOwnerId(owner.getId());
+		petsService.save(pet);
+
+		redirectAttributes.addFlashAttribute("message", "New Pet has been Added");
+		return "redirect:/owners/{ownerId}";
+	}
+
+	@GetMapping("/pets/{petId}/edit")
+	public String initUpdateForm() {
+		return VIEWS_PETS_CREATE_OR_UPDATE_FORM;
+	}
+
+	@PostMapping("/pets/{petId}/edit")
+	public String processUpdateForm(Owner owner, @Valid Pet pet, BindingResult result,
+			RedirectAttributes redirectAttributes) {
+
+		String petName = pet.getName();
+
+		// checking if the pet name already exists for the owner
+		if (StringUtils.hasText(petName)) {
+			Pet existingPet = owner.getPet(petName, false);
+			if (existingPet != null && !existingPet.getId().equals(pet.getId())) {
+				result.rejectValue("name", "duplicate", "already exists");
+			}
+		}
+
+		Date currentDate = DateUtil.date();
+		if (pet.getBirthDate() != null && pet.getBirthDate().after(currentDate)) {
+			result.rejectValue("birthDate", "typeMismatch.birthDate");
+		}
+
+		if (result.hasErrors()) {
+			return VIEWS_PETS_CREATE_OR_UPDATE_FORM;
+		}
+
+		updatePetDetails(owner, pet);
+		redirectAttributes.addFlashAttribute("message", "Pet details has been edited");
+		return "redirect:/owners/{ownerId}";
+	}
+
+	/**
+	 * Updates the pet details if it exists or adds a new pet to the owner.
+	 * @param owner The owner of the pet
+	 * @param pet The pet with updated details
+	 */
+	private void updatePetDetails(Owner owner, Pet pet) {
+		Pet existingPet = owner.getPet(pet.getId());
+		if (existingPet != null) {
+			// Update existing pet's properties
+			existingPet.setName(pet.getName());
+			existingPet.setBirthDate(pet.getBirthDate());
+			existingPet.setTypeId(pet.getTypeId());
+		}
+		else {
+			pet.setOwnerId(owner.getId());
+			petsService.save(pet);
+		}
+	}
+}

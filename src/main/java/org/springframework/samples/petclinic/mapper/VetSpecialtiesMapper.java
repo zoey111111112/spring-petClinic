@@ -9,6 +9,7 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 * @createDate 2025-08-16 23:32:35
 * @Entity org.springframework.samples.petclinic.domain.VetSpecialties
 */
+
 public interface VetSpecialtiesMapper extends BaseMapper<VetSpecialties> {
 
 }

@@ -1,15 +1,18 @@
 package org.springframework.samples.petclinic.mapper;
 
-import org.springframework.samples.petclinic.domain.Owners;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import org.springframework.samples.petclinic.domain.Owner;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import org.apache.ibatis.annotations.Param;
 
-/**
-* @author yangyueqing
-* @description 针对表【owners】的数据库操作Mapper
-* @createDate 2025-08-16 23:21:04
-* @Entity org/springframework/samples/petclinic.domain.Owners
-*/
-public interface OwnersMapper extends BaseMapper<Owners> {
+
+
+
+public interface OwnersMapper extends BaseMapper<Owner> {
+
+	Owner findOwnerWithPetsAndVisits(@Param("ownerId") Integer ownerId);
+
+	Page<Owner> selectOwnerPage(@Param("page") Page<Owner> page, @Param("lastName") String lastName);
 
 }
 

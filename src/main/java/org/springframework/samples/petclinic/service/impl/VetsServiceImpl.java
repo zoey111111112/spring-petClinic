@@ -1,7 +1,7 @@
 package org.springframework.samples.petclinic.service.impl;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import org.springframework.samples.petclinic.domain.Vets;
+import org.springframework.samples.petclinic.domain.Vet;
 import org.springframework.samples.petclinic.service.VetsService;
 import org.springframework.samples.petclinic.mapper.VetsMapper;
 import org.springframework.stereotype.Service;
@@ -12,7 +12,7 @@ import org.springframework.stereotype.Service;
 * @createDate 2025-08-16 23:32:44
 */
 @Service
-public class VetsServiceImpl extends ServiceImpl<VetsMapper, Vets>
+public class VetsServiceImpl extends ServiceImpl<VetsMapper, Vet>
     implements VetsService{
 
 }

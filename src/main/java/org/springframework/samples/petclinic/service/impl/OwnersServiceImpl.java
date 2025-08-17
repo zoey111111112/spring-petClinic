@@ -1,7 +1,10 @@
 package org.springframework.samples.petclinic.service.impl;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import org.springframework.samples.petclinic.domain.Owners;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.samples.petclinic.domain.Owner;
 import org.springframework.samples.petclinic.service.OwnersService;
 import org.springframework.samples.petclinic.mapper.OwnersMapper;
 import org.springframework.stereotype.Service;
@@ -12,9 +15,19 @@ import org.springframework.stereotype.Service;
 * @createDate 2025-08-16 23:21:04
 */
 @Service
-public class OwnersServiceImpl extends ServiceImpl<OwnersMapper, Owners>
-    implements OwnersService{
+public class OwnersServiceImpl extends ServiceImpl<OwnersMapper, Owner> implements OwnersService{
 
+	@Autowired
+	private OwnersMapper ownerMapper;
+
+	public Owner getOwnerDetails(Integer ownerId) {
+		return ownerMapper.findOwnerWithPetsAndVisits(ownerId);
+	}
+
+	public IPage<Owner> findByLastNameStartingWith(String lastName, int pageNum, int size) {
+		Page<Owner> page = new Page<>(pageNum,size);
+		return ownerMapper.selectOwnerPage(page, lastName);
+	}
 }
 
 

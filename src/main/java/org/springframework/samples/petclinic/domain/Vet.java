@@ -1,14 +1,16 @@
 package org.springframework.samples.petclinic.domain;
 
+import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 import org.springframework.samples.petclinic.model.BaseEntity;
 
 /**
  *
- * @TableName owners
+ * @TableName vets
  */
+@TableName(value ="vets")
 @Data
-public class Owners extends BaseEntity {
+public class Vet extends BaseEntity {
     /**
      *
      */
@@ -18,19 +20,4 @@ public class Owners extends BaseEntity {
      *
      */
     private String lastName;
-
-    /**
-     *
-     */
-    private String address;
-
-    /**
-     *
-     */
-    private String city;
-
-    /**
-     *
-     */
-    private String telephone;
 }
