@@ -10,9 +10,9 @@ import org.apache.ibatis.annotations.Param;
 
 public interface OwnersMapper extends BaseMapper<Owner> {
 
-//	Owner findOwnerWithPetsAndVisits(@Param("ownerId") Integer ownerId);
-//
-//	Page<Owner> selectOwnerPage(@Param("page") Page<Owner> page, @Param("lastName") String lastName);
+	Owner findOwnerWithPetsAndVisits(@Param("ownerId") Integer ownerId);
+
+	Page<Owner> selectOwnerPage(@Param("page") Page<Owner> page, @Param("lastName") String lastName);
 
 }
 
