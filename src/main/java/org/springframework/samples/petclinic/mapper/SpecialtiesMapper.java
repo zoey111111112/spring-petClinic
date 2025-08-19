@@ -1,6 +1,7 @@
 package org.springframework.samples.petclinic.mapper;
 
 
+import org.apache.ibatis.annotations.Mapper;
 import org.springframework.samples.petclinic.domain.Specialties;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 
@@ -11,6 +12,7 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 * @Entity org.springframework.samples.petclinic.domain.Specialties
 */
 
+@Mapper
 public interface SpecialtiesMapper extends BaseMapper<Specialties> {
 
 }
