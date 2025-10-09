@@ -1,16 +1,19 @@
 package org.springframework.samples.petclinic.domain;
 
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
-import org.springframework.samples.petclinic.model.BaseEntity;
 
 /**
  *
  * @TableName vets
  */
-@TableName(value ="vets")
+@TableName("vets")
 @Data
-public class Vet extends BaseEntity {
+public class Vet {
+	@TableId(type = IdType.AUTO)
+	private Integer id; // 或者 Long id，根据数据库字段类型
     /**
      *
      */

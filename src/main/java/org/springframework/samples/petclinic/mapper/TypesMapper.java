@@ -5,6 +5,8 @@ import org.apache.ibatis.annotations.Mapper;
 import org.springframework.samples.petclinic.domain.PetType;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 
+import java.util.List;
+
 /**
 * @author yangyueqing
 * @description 针对表【types】的数据库操作Mapper
@@ -14,6 +16,12 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 
 @Mapper
 public interface TypesMapper extends BaseMapper<PetType> {
+
+	/**
+	 * 查询所有宠物类型
+	 * @return 宠物类型列表
+	 */
+	List<PetType> findAllPetTypes();
 
 }
 

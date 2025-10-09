@@ -1,7 +1,10 @@
 package org.springframework.samples.petclinic.domain;
 
+import com.baomidou.mybatisplus.annotation.TableName;
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
 import lombok.Data;
-import org.springframework.samples.petclinic.model.BaseEntity;
+import org.springframework.stereotype.Component;
 
 import java.util.List;
 
@@ -10,7 +13,11 @@ import java.util.List;
  * @TableName owners
  */
 @Data
-public class Owner extends BaseEntity {
+@TableName("owners")
+public class Owner {
+
+	@TableId(type = IdType.AUTO)
+	private Integer id; // 或者 Long id，根据数据库字段类型
     /**
      *
      */
@@ -41,27 +48,27 @@ public class Owner extends BaseEntity {
 	 */
 	private List<Pet> pets;
 
-	public Pet getPet(Integer id) {
-		for (Pet pet : getPets()) {
-			if (!pet.isNew()) {
-				Integer compId = pet.getId();
-				if (compId.equals(id)) {
-					return pet;
-				}
-			}
-		}
-		return null;
-	}
+//	public Pet getPet(Integer id) {
+//		for (Pet pet : getPets()) {
+//			if (!pet.isNew()) {
+//				Integer compId = pet.getId();
+//				if (compId.equals(id)) {
+//					return pet;
+//				}
+//			}
+//		}
+//		return null;
+//	}
 
-		public Pet getPet(String name, boolean ignoreNew) {
-		for (Pet pet : getPets()) {
-			String compName = pet.getName();
-			if (compName != null && compName.equalsIgnoreCase(name)) {
-				if (!ignoreNew || !pet.isNew()) {
-					return pet;
-				}
-			}
-		}
-		return null;
-	}
+//		public Pet getPet(String name, boolean ignoreNew) {
+//		for (Pet pet : getPets()) {
+//			String compName = pet.getName();
+//			if (compName != null && compName.equalsIgnoreCase(name)) {
+//				if (!ignoreNew || !pet.isNew()) {
+//					return pet;
+//				}
+//			}
+//		}
+//		return null;
+//	}
 }

@@ -20,11 +20,27 @@
 		select * from pets where owner_id = #{ownerId}
 	</select>
 
+    <select id="findPetByName" resultType="org.springframework.samples.petclinic.domain.Pet">
+		select * from pets where name = #{name} limit 1
+	</select>
+	<select id="findById" resultMap="petWithVisitsMap">
+		select * from pets where id = #{id}
+	</select>
+
 	<resultMap id="petWithVisitsMap" type="org.springframework.samples.petclinic.domain.Pet" extends="BaseResultMap">
 		<!-- 基础字段映射 -->
 		<collection
-			property="visitsList"
+			property="visitList"
 			select="org.springframework.samples.petclinic.mapper.VisitsMapper.findVisitsByPetId"
 			column="id"/>
 	</resultMap>
+
+	<update id="update" parameterType="org.springframework.samples.petclinic.domain.Pet">
+		update pets
+		set name = #{name},
+			birth_date = #{birthDate},
+			type_id = #{typeId},
+			owner_id = #{ownerId}
+		where id = #{id}
+	</update>
 </mapper>

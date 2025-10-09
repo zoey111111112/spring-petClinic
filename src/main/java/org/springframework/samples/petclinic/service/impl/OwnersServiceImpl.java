@@ -28,6 +28,15 @@ public class OwnersServiceImpl extends ServiceImpl<OwnersMapper, Owner> implemen
 		Page<Owner> page = new Page<>(pageNum,size);
 		return ownerMapper.selectOwnerPage(page, lastName);
 	}
+
+	@Override
+	public boolean save(Owner owner) {
+		if (owner.getId() == null) {
+			return ownerMapper.insert(owner) > 0;
+		} else {
+			return ownerMapper.update(owner) > 0;
+		}
+	}
 }
 
 

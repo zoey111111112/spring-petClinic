@@ -15,6 +15,14 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 @Mapper
 public interface PetsMapper extends BaseMapper<Pet> {
 
+	Pet findPetByName(String name);
+
+	Pet findById(Integer id);
+
+	void update(Pet pet);
+
+//	void insert(Pet pet);
+
 }
 
 

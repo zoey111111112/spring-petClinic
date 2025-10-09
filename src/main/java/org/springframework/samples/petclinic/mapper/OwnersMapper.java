@@ -15,6 +15,10 @@ public interface OwnersMapper extends BaseMapper<Owner> {
 
 	Page<Owner> selectOwnerPage(@Param("page") Page<Owner> page, @Param("lastName") String lastName);
 
+	int insert(Owner owner);
+
+	int update(Owner owner);
+
 }
 
 

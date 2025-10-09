@@ -10,4 +10,13 @@ import com.baomidou.mybatisplus.extension.service.IService;
 */
 public interface PetsService extends IService<Pet> {
 
+	Pet findPetByName(String name);
+
+	Pet findById(Integer id);
+
+	void update(Pet pet);
+
+
+//	void insert(Pet pet);
+
 }

@@ -27,12 +27,13 @@ import org.springframework.context.annotation.ImportRuntimeHints;
  * @author Dave Syer
  */
 @SpringBootApplication
-//@MapperScan("org.springframework.samples.petclinic.mapper")
+@MapperScan("org.springframework.samples.petclinic.mapper")
 @ImportRuntimeHints(PetClinicRuntimeHints.class)
 public class PetClinicApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(PetClinicApplication.class, args);
 	}
+
 
 }

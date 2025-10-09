@@ -14,6 +14,9 @@ public interface OwnersService extends IService<Owner> {
 
 	IPage<Owner> findByLastNameStartingWith(String lastName, int page, int size);
 
+	boolean save(Owner owner);
+
+
 
 
 }

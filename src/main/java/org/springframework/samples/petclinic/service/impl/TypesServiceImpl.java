@@ -1,10 +1,13 @@
 package org.springframework.samples.petclinic.service.impl;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.samples.petclinic.domain.PetType;
 import org.springframework.samples.petclinic.service.TypesService;
 import org.springframework.samples.petclinic.mapper.TypesMapper;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 /**
 * @author yangyueqing
@@ -14,6 +17,11 @@ import org.springframework.stereotype.Service;
 @Service
 public class TypesServiceImpl extends ServiceImpl<TypesMapper, PetType>
     implements TypesService{
+
+	@Override
+	public List<PetType> findAllPetTypes() {
+		return this.baseMapper.findAllPetTypes();
+	}
 
 }
 
